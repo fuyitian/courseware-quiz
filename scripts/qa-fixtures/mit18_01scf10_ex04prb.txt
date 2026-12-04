@@ -1,0 +1,21 @@
+Continuous but not Smooth
+
+Find values of the constants a and b for which the following function is contin
+uous but not differentiable.
+
+f (x) =  ax + b, x > 0;
+         sin 2x, x  0.
+
+In other words, the graph of the function should have a sharp corner at the pont
+(0, f (0)).
+
+                           1
+MIT OpenCourseWare
+http://ocw.mit.edu
+
+18.01SC Single Variable Calculus
+
+Fall 2010
+
+For information about citing these materials or our Terms of Use, visit: http://ocw.mit.edu/terms.
+

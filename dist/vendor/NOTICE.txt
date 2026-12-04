@@ -1,0 +1,37 @@
+Vendored open-source libraries
+==============================
+
+PDF.js 3.11.174 (Apache-2.0)
+https://github.com/mozilla/pdf.js
+Files: pdf.min.js, pdf.worker.min.js, cmaps/, standard_fonts/
+
+Mammoth.js 1.8.0 (BSD-2-Clause)
+https://github.com/mwilliamson/mammoth.js
+File: mammoth.browser.min.js
+
+JSZip 3.10.1 (MIT or GPLv3)
+https://github.com/Stuk/jszip
+File: jszip.min.js
+
+jsPDF 2.5.2 (MIT)
+https://github.com/parallax/jsPDF
+File: jspdf.umd.min.js
+
+html2canvas 1.4.1 (MIT)
+https://github.com/niklasvh/html2canvas
+File: html2canvas.min.js
+
+KaTeX 0.19.1 (MIT)
+https://github.com/KaTeX/KaTeX
+Files: katex/katex.min.js, katex/katex.min.css, katex/mhchem.min.js, katex/fonts/
+
+Mermaid 12.3.0 (MIT)
+https://github.com/mermaid-js/mermaid
+File: mermaid/mermaid.min.js
+
+Apache ECharts 6.1.0 (Apache-2.0)
+https://github.com/apache/echarts
+File: echarts/echarts.min.js
+
+Full license texts are in each library's directory and licenses/.
+ECDICT dictionary data (MIT) is documented in assets/dict/LICENSE.

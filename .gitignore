@@ -1,0 +1,31 @@
+# 测试浏览器缓存（跑回归时临时生成的 Chrome profile）
+.chrome-*/
+.chrome*
+scripts/.chrome-*/
+scripts/chrome-*-profile/
+scripts/*.log
+
+# 测试截图输出
+scripts/*-shots/
+scripts/c-layout-shots/
+scripts/lookup-shots/
+scripts/knowledge-shots/
+scripts/qa-image-shots/
+scripts/public-workspace-shots/
+scripts/public-final.png
+scripts/real-capture.png
+scripts/real-capture-fixed.png
+
+# 词典原始数据（由 build_dict.py 生成 assets/dict/ecdict-50k.json，成品已提交）
+scripts/ecdict.csv
+
+# 与本站无关的另一个项目
+exam-pass-assistant-src/
+exam-pass-assistant/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

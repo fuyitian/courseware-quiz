@@ -1,0 +1,8 @@
+{
+  "name": "courseware-quiz",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "dev": "node scripts/serve.js"
+  }
+}
