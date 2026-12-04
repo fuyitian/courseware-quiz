@@ -1,10 +1,8 @@
-# Courseware Quiz — 课件拆解自测器
+# Courseware Quiz
 
 Turn a lecture deck into a complete study loop: key points → quizzes → wrong answers → spaced-repetition flashcards → learning path.
 
 **Live demo:** https://courseware-quiz-m9wg1y2b0x9.qoder.zone
-
-[中文介绍](#中文) ↓
 
 ---
 
@@ -74,17 +72,7 @@ Regression smoke tests (`scripts/*_smoke.js`) drive a headless Chrome over CDP o
 
 Bundled third-party libraries keep their own licenses (see `vendor/licenses/` and `vendor/NOTICE.txt`). The dictionary is derived from ECDICT (MIT).
 
----
+## Docs
 
-<a id="中文"></a>
-
-## 中文简介
-
-「课件拆解自测器」是一个打开就能用的网页工具：把课件变成“知识点讲解 + 自测题 + 错题 + 复习卡 + 学习路径”的一套学习闭环。
-
-- **纯前端，无后端**：不用注册，拆解结果、学习进度和 AI 对话历史都存在你自己的浏览器里。
-- **自带 Key**：AI 部分用你自己的 API Key，浏览器直连你选择的服务商（DeepSeek / OpenAI / 任意 OpenAI 兼容接口），默认只存内存。
-- **本地解析**：文字版 PDF / DOCX / PPTX 在浏览器本地提取文字，不上传。
-- **先理解再自测**：先生成带讲解和例子的知识点，再按知识点出题；错题可回链知识点并针对性重练。
-- **持续复习**：闪卡（间隔重复）、模拟考试、学习路径进度；可导出 PDF 提纲、JSON 备份、CSV、Anki、Quizlet。
-- **本地运行**：`npm start` 后打开 http://127.0.0.1:4173 ；发布时部署 `dist/` 目录即可。
+- [AGENTS.md](AGENTS.md) — long-term collaboration rules and non-negotiables
+- [ARCHITECTURE.md](ARCHITECTURE.md) — hard requirements, architecture, key locations, regression and release checklist
