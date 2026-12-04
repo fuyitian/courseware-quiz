@@ -23,6 +23,12 @@ scripts/ecdict.csv
 exam-pass-assistant-src/
 exam-pass-assistant/
 
+# 发布临时副本、比赛证据与设计提案（不属于产品源码）
+.published-check.html
+competition-evidence/
+课件拆解自测器-界面重设计提案.pptx
+exam-pass-assistant.zip
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db
