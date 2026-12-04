@@ -1,44 +1,44 @@
-# 项目协作约束
+# Collaboration Rules
 
-开始任何开发、重构、Bug 修复或发布前，先完整阅读 [项目硬性要求与实现架构](ARCHITECTURE.md)。本文档是项目长期约束，上下文压缩后不得忽略。
+Before any development, refactoring, bug fix or release, read [ARCHITECTURE.md](ARCHITECTURE.md) in full. This file is a long-term constraint for the project and must not be ignored after context compaction.
 
-## 最高优先级规则
+## Top-Priority Rules
 
-1. 纯前端单文件应用，不写后端，不使用 Qoder Sites 数据库或 Server Functions。
-2. 运行时依赖只能来自本地 `vendor/`，不使用第三方 CDN。
-3. API Key 默认仅存内存；只有用户勾选后才存 `localStorage`。Key 不落库、不备份、不打印，只直连用户所选服务商。
-4. 圈选必须显示真实截图；提取文字只用于底层文字请求，不得显示为可编辑摘录。
-5. 圈选聊天顺序必须是截图在前、问题文字在后；历史保留截图并可放大。
-6. AI 请求不得包含 `image_url`、图片 data URL 或旧截图；恢复历史后续聊只发送保存的文字上下文。
-7. 截图失败必须明确报错并允许重试，禁止静默降级为文字模式。
-8. 拖蓝选中文字仍使用文字模式，不能与框选截图模式混淆。
-9. 模型输出必须先转义；禁止直接插入未经处理的模型 HTML。
-10. 同一个聊天窗口的多轮消息共用一个 `threadId`，历史按课件分类、按对话分组。
-11. 右侧栏固定 420px，不恢复拖拽调宽、绿色调宽线和旧单词本页面。
-12. 内置示例不得自动填答案或自动判分。
-13. 修改 `index.html` 后必须同步 `dist/index.html`；发布后验证公网哈希和关键行为。
-14. 只有用户在当前任务中明确要求时才安排关机。
+1. Pure-frontend single-file app: no backend, no Qoder Sites database and no Server Functions.
+2. Runtime dependencies must come only from the local `vendor/`; no third-party CDNs.
+3. The API key is kept in memory by default; only after the user opts in is it stored in `localStorage`. Never store, back up or print the key; it may only go directly to the provider the user selected.
+4. Region capture must show a real screenshot; extracted text is only used for the underlying text request and must not be shown as an editable excerpt.
+5. Region chat order must be screenshot first, question text after; history keeps the screenshot and can enlarge it.
+6. AI requests must not contain `image_url`, image data URLs or old screenshots; restored follow-up chat sends only the saved text context.
+7. Screenshot failure must be reported explicitly and allow retry; never silently degrade to text mode.
+8. Drag-select of text still uses text mode and must not be confused with the region screenshot mode.
+9. Model output must be escaped first; never insert unprocessed model HTML directly.
+10. Multiple rounds of the same chat window share one `threadId`; history is grouped by courseware and by conversation.
+11. The right column is fixed at 420px; do not restore drag resize, the green resize line or the old word-book page.
+12. Built-in samples must not auto-fill answers or auto-grade.
+13. After editing `index.html`, sync `dist/index.html`; after publishing, verify the public hash and key behavior.
+14. Only schedule shutdown when the user explicitly asks for it in the current task.
 
-## 修改圈选或 AI 历史后必须执行
+## Required After Changing Region Capture or AI History
 
 ```bash
 node scripts/check_html.js
 node scripts/qa_image_history_smoke.js
 ```
 
-测试必须同时满足：
+The tests must all pass:
 
-- 知识点页和学习路径页真实截图成功；
-- 历史中没有提取文字摘录；
-- 截图和提取文字都持久化；
-- 恢复续聊发送保存的提取文字；
-- 请求中没有任何图片内容；
-- 截图失败不会打开纯文字输入模式。
+- real screenshots succeed on the knowledge-point page and learning-path page;
+- no extracted-text excerpt in history;
+- both screenshot and extracted text are persisted;
+- restored follow-up chat sends the saved extracted text;
+- requests contain no image content;
+- screenshot failure does not open text-only input mode.
 
-## 测试浏览器缓存
+## Test Browser Cache
 
-回归脚本通过 `127.0.0.1:9222` 连接已启动的 Chrome，不会自己创建 profile。手动词试启动无头 Chrome 时必须把 `--user-data-dir` 指到系统临时目录（`os.tmpdir()` / `%TEMP%`），用完关闭进程并删除该目录；禁止在项目目录或 `scripts/` 下新建 `.chrome-*`、`chrome-*profile` 等缓存文件夹。
+Regression scripts connect to an already running Chrome via `127.0.0.1:9222`; they do not create profiles themselves. When manually starting headless Chrome, put `--user-data-dir` in the system temp directory (`os.tmpdir()` / `%TEMP%`), close the process and delete that directory afterward. Never create `.chrome-*` or `chrome-*profile` cache folders in the project directory or `scripts/`.
 
-## 文档维护
+## Documentation Maintenance
 
-实现、架构、约束、关键行号或发布流程发生变化时，同步更新《项目硬性要求与实现架构》。不要用旧记忆覆盖用户当前明确要求。
+When implementation, architecture, constraints, key line numbers or the release process change, update ARCHITECTURE.md in sync. Never overwrite the user's current explicit requirements with old memories.

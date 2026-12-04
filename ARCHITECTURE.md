@@ -202,7 +202,7 @@ project root/
 │   ├── lookup_smoke.js              lookup and word-book regression
 │   └── ...                          other historical regression scripts and screenshot outputs
 ├── ARCHITECTURE.md                 this document
-└── .课件拆解自测器.qoder.site         Qoder Sites publication descriptor
+└── <site-name>.qoder.site          Qoder Sites publication descriptor
 ```
 
 ## 4. Current Implementation Architecture
